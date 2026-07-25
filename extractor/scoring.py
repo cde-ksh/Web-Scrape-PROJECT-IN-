@@ -2,9 +2,9 @@ import datetime
 from typing import Dict, Any, List, Tuple
 
 def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
-    # -------------------------------------------------------------
-    # 1. Initialization & Caps
-    # -------------------------------------------------------------
+    #################################
+    # <-- Initialising caps -->
+    #################################
     PILLAR_CAPS = {
         "security": 30,
         "identity": 25,
@@ -24,9 +24,11 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
     url = extracted_data.get("target_url", "")
     safety_status = safety_eval.get("safety_status")
 
-    # -------------------------------------------------------------
-    # PILLAR 1: Security & Encryption (Max 30)
-    # -------------------------------------------------------------
+
+    #################################
+    # <-- Security and encryption -->
+    #################################
+
     if url.startswith("https://"):
         raw_points["security"] += 10
         positive_factors.append("HTTPS Protocol enabled (+10)")
@@ -48,9 +50,10 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
             raw_points["security"] += 5
             positive_factors.append("Partial HTTP Security Headers present (+5)")
 
-    # -------------------------------------------------------------
-    # PILLAR 2: Identity & Domain Age (Max 25)
-    # -------------------------------------------------------------
+    #########################################
+    # <-- Identity and Domain age(max 25) -->
+    #########################################
+
     domain_creation = extracted_data.get("6_domain_creation", {})
     creation_date_str = domain_creation.get("creation_date")
 
@@ -84,9 +87,10 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
         raw_points["identity"] += 5
         positive_factors.append("Valid Website Title tag present (+5)")
 
-    # -------------------------------------------------------------
-    # PILLAR 3: Contacts & Social Transparency (Max 20)
-    # -------------------------------------------------------------
+    ##########################################
+    # <-- Contacts and social Transparency -->
+    ##########################################
+
     emails = extracted_data.get("3_emails", [])
     phones = extracted_data.get("4_phone_numbers", [])
     socials = extracted_data.get("5_social_links", {})
@@ -102,9 +106,10 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
         raw_points["contacts"] += social_pts
         positive_factors.append(f"Linked Social Media Profiles ({', '.join(socials.keys())}) (+{social_pts})")
 
-    # -------------------------------------------------------------
-    # PILLAR 4: Technology & Infrastructure (Max 15)
-    # -------------------------------------------------------------
+    ################################################
+    # <-- Technology and Infrastructure (max 15) -->
+    ################################################
+
     tech_stack = extracted_data.get("10_technology_stack", {})
     tech_list = (tech_stack.get("web_server", []) + 
                  tech_stack.get("frameworks_and_libraries", []) + 
@@ -118,9 +123,11 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
         raw_points["tech_infra"] += 5
         positive_factors.append("DNS Resolution & IP Address verified (+5)")
 
-    # -------------------------------------------------------------
-    # PILLAR 5: Reputation & Tranco (Max 10)
-    # -------------------------------------------------------------
+    
+    #######################################
+    # <-- Reputation & Tranco (Max 10) -->
+    #######################################
+
     reviews = extracted_data.get("12_reviews_and_ratings", {})
     if reviews.get("rating_found"):
         raw_points["reputation"] += 3
@@ -150,9 +157,12 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
         if "Phishing keyword detected" in flag:
             penalties.append((f"Phishing Content Detected: {flag}", 25))
 
-    # -------------------------------------------------------------
-    # Aggregation & Normalization
-    # -------------------------------------------------------------
+
+    #####################################
+    # <-- Aggregation & Normalization -->
+    #####################################
+
+
     capped_points = {k: min(raw_points[k], PILLAR_CAPS[k]) for k in PILLAR_CAPS}
     base_score = sum(capped_points.values())
     total_deductions = sum(amount for _, amount in penalties)
