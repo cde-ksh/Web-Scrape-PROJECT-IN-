@@ -4,21 +4,19 @@ from extractor.contacts import extract_emails, extract_phone_numbers, extract_so
 from extractor.domain_info import get_ip_address, get_server_location, get_ssl_certificate_info, get_domain_creation_date
 from extractor.tech_stack import detect_tech_stack
 from extractor.safety import evaluate_website_safety
-from extractor.metrics import extract_reviews_and_ratings, estimate_traffic_indicators
+from extractor.metrics import extract_reviews_and_ratings, estimate_traffic_indicators, get_tranco_metrics
 from extractor.scoring import calculate_composite_score
-from extractor.tranco_info import get_tranco_info
-
 
 def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
     """
     Consolidates extraction across all 14 targeted fields and calculates an
-    Overall Website Credibility Score (0-100) and Letter Grade (A+ to F).
+    Overall Website Credibility Score (0-100), Tranco Score, and Letter Grade (A+ to F).
     """
     clean_url = normalize_URL(target_url)
     hostname = extract_domain(clean_url)
 
-    # Always fetch Tranco ranking data for the hostname
-    tranco_data = get_tranco_info(hostname)
+    # Fetch Tranco Rank & Score
+    tranco_info = get_tranco_metrics(hostname)
 
     if not scrape_result.get("success"):
         # Network or SSL failure fallback report
@@ -49,9 +47,9 @@ def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
             },
             "12_reviews_and_ratings": {},
             "13_traffic_estimates": {},
-            "14_tranco_rank": tranco_data
+            "14_tranco_metrics": tranco_info
         }
-
+        
         score_eval = calculate_composite_score(partial_report)
         partial_report["overall_credibility_score"] = score_eval
         return partial_report
@@ -85,7 +83,7 @@ def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
     reviews = extract_reviews_and_ratings(soup)
     traffic = estimate_traffic_indicators(hostname, headers, ssl_info)
 
-    # Base payload
+    # Base payload with Tranco metrics
     report = {
         "target_url": clean_url,
         "domain": hostname,
@@ -103,10 +101,10 @@ def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
         "11_safety_and_reputation": safety_eval,
         "12_reviews_and_ratings": reviews,
         "13_traffic_estimates": traffic,
-        "14_tranco_rank": tranco_data
+        "14_tranco_metrics": tranco_info
     }
 
-    # Calculate Overall Score & Grade based on all metrics
+    # Calculate Overall Score, Tranco Score & Grade based on all metrics
     score_eval = calculate_composite_score(report)
     report["overall_credibility_score"] = score_eval
 

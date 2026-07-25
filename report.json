@@ -1,54 +1,73 @@
 {
-  "target_url": "https://spotify.com",
-  "domain": "spotify.com",
+  "target_url": "https://temp-mail.org",
+  "domain": "temp-mail.org",
   "status": "Success",
-  "1_website_title": "Spotify \u2013 Web Player",
-  "2_company_name": "Spotify",
-  "3_emails": [],
+  "1_website_title": "Temp Mail - Disposable Temporary Email",
+  "2_company_name": "Temp Mail",
+  "3_emails": [
+    "your@real-email.com"
+  ],
   "4_phone_numbers": [
-    "174829003346"
+    "1214259095",
+    "159413270795",
+    "159413285454",
+    "159413295440",
+    "159413322120",
+    "159413331201",
+    "159413343029",
+    "159413343501",
+    "159431272608",
+    "175076279228"
   ],
   "5_social_links": {},
   "6_domain_creation": {
-    "creation_date": "2006-04-23",
+    "creation_date": "2012-05-05",
     "source": "RDAP"
   },
   "7_ssl_certificate": {
     "has_ssl": true,
     "is_valid": true,
-    "issuer": "DigiCert Inc",
-    "common_name": "*.spotify.com",
-    "issued_date": "2026-07-09",
-    "expiry_date": "2027-01-23",
-    "days_remaining": 182,
+    "issuer": "Google Trust Services",
+    "common_name": "temp-mail.org",
+    "issued_date": "2026-07-07",
+    "expiry_date": "2026-10-05",
+    "days_remaining": 72,
     "tls_version": "TLSv1.3",
     "cipher_suite": "TLS_AES_256_GCM_SHA384",
-    "serial_number": "0EDF35161B71CCE8F674F87E0175DDF0",
+    "serial_number": "09F4E27A24CF44DD1358C96201AEFBEE",
     "subject_alternative_names": [
-      "*.spotify.com",
-      "spotify.com"
+      "temp-mail.org",
+      "*.temp-mail.org"
     ]
   },
-  "8_ip_address": "35.186.224.24",
+  "8_ip_address": "104.26.7.95",
   "9_server_location": {
-    "country": "United States",
-    "city": "Kansas City",
-    "region": "Missouri",
-    "isp": "Google LLC",
-    "org": "Google Cloud"
+    "country": "Canada",
+    "city": "Toronto",
+    "region": "Ontario",
+    "isp": "Cloudflare, Inc.",
+    "org": "Cloudflare, Inc."
   },
   "10_technology_stack": {
-    "web_server": [],
-    "frameworks_and_libraries": [],
+    "web_server": [
+      "Cloudflare CDN"
+    ],
+    "frameworks_and_libraries": [
+      "PHP",
+      "jQuery"
+    ],
     "cms_and_ecommerce": [],
-    "analytics_and_scripts": []
+    "analytics_and_scripts": [
+      "Google Analytics / GTM"
+    ]
   },
   "11_safety_and_reputation": {
-    "safety_status": "SAFE",
-    "risk_score": 5,
-    "safety_rating": "95/100",
+    "safety_status": "SUSPICIOUS",
+    "risk_score": 35,
+    "safety_rating": "65/100",
     "threat_flags": [
-      "Missing security headers: x-frame-options"
+      "Missing security headers: content-security-policy",
+      "Form submits data to external third-party domain (www.coinpayments.net)"
     ]
   },
   "12_reviews_and_ratings": {
@@ -58,36 +77,43 @@
     "rating_found": false
   },
   "13_traffic_estimates": {
-    "estimated_traffic_tier": "Moderate / Active Web Presence",
-    "uses_global_cdn": false
+    "estimated_traffic_tier": "High Traffic / Enterprise CDN (Estimated > 100K monthly visits)",
+    "uses_global_cdn": true
   },
-  "14_tranco_rank": {
-    "tranco_rank": 66,
-    "is_in_top_1m": true,
-    "status": "Found in Tranco Top 1M"
+  "14_tranco_metrics": {
+    "is_ranked": true,
+    "tranco_rank": 5076,
+    "tranco_score": 38.3,
+    "tranco_tier": "Top 10K Global Website",
+    "list_date": "2026-07-24"
   },
   "overall_credibility_score": {
-    "overall_score": 65,
+    "overall_score": 60,
     "grade": "C",
     "trust_classification": "Fair / Use Caution",
+    "tranco_score": 38.3,
+    "tranco_rank": 5076,
     "score_breakdown": {
-      "security": "25/30",
+      "security": "20/30",
       "identity_and_domain": "25/25",
-      "contacts_and_transparency": "5/20",
-      "tech_and_infrastructure": "5/15",
-      "reputation_and_reviews": "5/10"
+      "contacts_and_transparency": "12/20",
+      "tech_and_infrastructure": "15/15",
+      "reputation_and_tranco": "3/10"
     },
     "positive_trust_signals": [
       "HTTPS Protocol enabled (+10)",
-      "Valid SSL Certificate issued by DigiCert Inc (+10)",
-      "Partial HTTP Security Headers present (+5)",
-      "Established Domain Age (20 years old) (+15)",
-      "Verified Company Name: 'Spotify' (+5)",
+      "Valid SSL Certificate issued by Google Trust Services (+10)",
+      "Established Domain Age (14 years old) (+15)",
+      "Verified Company Name: 'Temp Mail' (+5)",
       "Valid Website Title tag present (+5)",
+      "Public Contact Email found (your@real-email.com) (+7)",
       "Contact Phone Number listed (+5)",
+      "Known Tech Stack detected (Cloudflare CDN, PHP, jQuery) (+10)",
       "DNS Resolution & IP Address verified (+5)",
-      "Clean Safety Audit (No Threat Flags) (+5)"
+      "Tranco Top Global Rank #5,076 (+3)"
     ],
-    "penalty_risk_signals": []
+    "penalty_risk_signals": [
+      "Suspicious Security Audit (-15)"
+    ]
   }
 }

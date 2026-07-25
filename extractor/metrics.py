@@ -1,7 +1,12 @@
 import json
+import math
+import requests
 from typing import Dict, Any, Optional
 
 def extract_reviews_and_ratings(soup) -> Dict[str, Any]:
+    """
+    Scrapes review ratings and review counts from JSON-LD schema (AggregateRating / Review).
+    """
     if not soup:
         return {"rating_value": None, "review_count": 0, "best_rating": 5, "rating_found": False}
 
@@ -44,7 +49,63 @@ def extract_reviews_and_ratings(soup) -> Dict[str, Any]:
     }
 
 
+def get_tranco_metrics(domain: str) -> Dict[str, Any]:
+    """
+    Queries the official Tranco REST API (tranco-list.eu) for top 1M global domain popularity rank
+    and calculates a normalized Tranco Score (0 - 100).
+    """
+    domain = domain.lower().strip()
+    if domain.startswith("www."):
+        domain = domain[4:]
+
+    try:
+        url = f"https://tranco-list.eu/api/ranks/domain/{domain}"
+        headers = {"User-Agent": "Mozilla/5.0"}
+        response = requests.get(url, headers=headers, timeout=4)
+        
+        if response.status_code == 200:
+            data = response.json()
+            ranks = data.get("ranks", [])
+            if ranks and len(ranks) > 0:
+                rank_entry = ranks[0]
+                rank_num = rank_entry.get("rank")
+                if rank_num and isinstance(rank_num, int):
+                    # Calculate Tranco Score on a 0 - 100 log scale
+                    tranco_score = round(max(0.0, 100.0 - (math.log10(rank_num) * 16.66)), 1)
+                    
+                    if rank_num <= 1000:
+                        tier = "Top 1K Global Website"
+                    elif rank_num <= 10000:
+                        tier = "Top 10K Global Website"
+                    elif rank_num <= 100000:
+                        tier = "Top 100K Global Website"
+                    else:
+                        tier = "Top 1M Global Website"
+
+                    return {
+                        "is_ranked": True,
+                        "tranco_rank": rank_num,
+                        "tranco_score": tranco_score,
+                        "tranco_tier": tier,
+                        "list_date": rank_entry.get("date")
+                    }
+    except Exception:
+        pass
+
+    return {
+        "is_ranked": False,
+        "tranco_rank": "Unranked (> 1,000,000)",
+        "tranco_score": 0.0,
+        "tranco_tier": "Unranked Website",
+        "list_date": None
+    }
+
+
 def estimate_traffic_indicators(domain: str, headers: Dict[str, str], ssl_info: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Estimates domain popularity and traffic tier based on CDN infrastructure,
+    SSL certificate authority tier, and security configuration.
+    """
     headers_lower = {k.lower(): v.lower() for k, v in headers.items()}
     server = headers_lower.get("server", "")
     
