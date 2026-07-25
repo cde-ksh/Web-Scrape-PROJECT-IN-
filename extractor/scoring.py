@@ -135,6 +135,8 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
     elif safety_status == "UNSAFE":
         penalties.append("CRITICAL: Unsafe Security Audit (-30)")
 
+    
+
     # Severe Red-Flag Deductions
     for flag in threat_flags:
         if "Password input field found on unencrypted" in flag:
@@ -178,6 +180,7 @@ def calculate_composite_score(extracted_data: Dict[str, Any]) -> Dict[str, Any]:
     else:
         grade = "F"
         confidence = "High Risk / Highly Suspicious or Unsafe"
+
 
     return {
         "overall_score": final_score,

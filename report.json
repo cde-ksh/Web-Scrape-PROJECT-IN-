@@ -61,6 +61,11 @@
     "estimated_traffic_tier": "Moderate / Active Web Presence",
     "uses_global_cdn": false
   },
+  "14_tranco_rank": {
+    "tranco_rank": 66,
+    "is_in_top_1m": true,
+    "status": "Found in Tranco Top 1M"
+  },
   "overall_credibility_score": {
     "overall_score": 65,
     "grade": "C",

@@ -6,14 +6,19 @@ from extractor.tech_stack import detect_tech_stack
 from extractor.safety import evaluate_website_safety
 from extractor.metrics import extract_reviews_and_ratings, estimate_traffic_indicators
 from extractor.scoring import calculate_composite_score
+from extractor.tranco_info import get_tranco_info
+
 
 def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
     """
-    Consolidates extraction across all 13 targeted fields and calculates an
+    Consolidates extraction across all 14 targeted fields and calculates an
     Overall Website Credibility Score (0-100) and Letter Grade (A+ to F).
     """
     clean_url = normalize_URL(target_url)
     hostname = extract_domain(clean_url)
+
+    # Always fetch Tranco ranking data for the hostname
+    tranco_data = get_tranco_info(hostname)
 
     if not scrape_result.get("success"):
         # Network or SSL failure fallback report
@@ -43,9 +48,10 @@ def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
                 "threat_flags": [f"Connection error: {scrape_result.get('error')}"]
             },
             "12_reviews_and_ratings": {},
-            "13_traffic_estimates": {}
+            "13_traffic_estimates": {},
+            "14_tranco_rank": tranco_data
         }
-        
+
         score_eval = calculate_composite_score(partial_report)
         partial_report["overall_credibility_score"] = score_eval
         return partial_report
@@ -96,10 +102,11 @@ def extract_full_website_report(target_url: str, scrape_result: dict) -> dict:
         "10_technology_stack": tech_stack,
         "11_safety_and_reputation": safety_eval,
         "12_reviews_and_ratings": reviews,
-        "13_traffic_estimates": traffic
+        "13_traffic_estimates": traffic,
+        "14_tranco_rank": tranco_data
     }
 
-    # Calculate Overall Score & Grade based on all 13 metrics
+    # Calculate Overall Score & Grade based on all metrics
     score_eval = calculate_composite_score(report)
     report["overall_credibility_score"] = score_eval
 
