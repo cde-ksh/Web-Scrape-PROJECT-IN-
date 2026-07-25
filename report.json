@@ -1,0 +1,88 @@
+{
+  "target_url": "https://spotify.com",
+  "domain": "spotify.com",
+  "status": "Success",
+  "1_website_title": "Spotify \u2013 Web Player",
+  "2_company_name": "Spotify",
+  "3_emails": [],
+  "4_phone_numbers": [
+    "174829003346"
+  ],
+  "5_social_links": {},
+  "6_domain_creation": {
+    "creation_date": "2006-04-23",
+    "source": "RDAP"
+  },
+  "7_ssl_certificate": {
+    "has_ssl": true,
+    "is_valid": true,
+    "issuer": "DigiCert Inc",
+    "common_name": "*.spotify.com",
+    "issued_date": "2026-07-09",
+    "expiry_date": "2027-01-23",
+    "days_remaining": 182,
+    "tls_version": "TLSv1.3",
+    "cipher_suite": "TLS_AES_256_GCM_SHA384",
+    "serial_number": "0EDF35161B71CCE8F674F87E0175DDF0",
+    "subject_alternative_names": [
+      "*.spotify.com",
+      "spotify.com"
+    ]
+  },
+  "8_ip_address": "35.186.224.24",
+  "9_server_location": {
+    "country": "United States",
+    "city": "Kansas City",
+    "region": "Missouri",
+    "isp": "Google LLC",
+    "org": "Google Cloud"
+  },
+  "10_technology_stack": {
+    "web_server": [],
+    "frameworks_and_libraries": [],
+    "cms_and_ecommerce": [],
+    "analytics_and_scripts": []
+  },
+  "11_safety_and_reputation": {
+    "safety_status": "SAFE",
+    "risk_score": 5,
+    "safety_rating": "95/100",
+    "threat_flags": [
+      "Missing security headers: x-frame-options"
+    ]
+  },
+  "12_reviews_and_ratings": {
+    "rating_value": "N/A",
+    "review_count": 0,
+    "best_rating": "5",
+    "rating_found": false
+  },
+  "13_traffic_estimates": {
+    "estimated_traffic_tier": "Moderate / Active Web Presence",
+    "uses_global_cdn": false
+  },
+  "overall_credibility_score": {
+    "overall_score": 65,
+    "grade": "C",
+    "trust_classification": "Fair / Use Caution",
+    "score_breakdown": {
+      "security": "25/30",
+      "identity_and_domain": "25/25",
+      "contacts_and_transparency": "5/20",
+      "tech_and_infrastructure": "5/15",
+      "reputation_and_reviews": "5/10"
+    },
+    "positive_trust_signals": [
+      "HTTPS Protocol enabled (+10)",
+      "Valid SSL Certificate issued by DigiCert Inc (+10)",
+      "Partial HTTP Security Headers present (+5)",
+      "Established Domain Age (20 years old) (+15)",
+      "Verified Company Name: 'Spotify' (+5)",
+      "Valid Website Title tag present (+5)",
+      "Contact Phone Number listed (+5)",
+      "DNS Resolution & IP Address verified (+5)",
+      "Clean Safety Audit (No Threat Flags) (+5)"
+    ],
+    "penalty_risk_signals": []
+  }
+}
